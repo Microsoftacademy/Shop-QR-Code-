@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details | Shop</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --card: #ffffff;
+            --text-dark: #1e272e;
+            --text-light: #7f8c8d;
+            --accent: #00d2d3;
+            --shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card);
+            width: 100%;
+            max-width: 380px;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .shop-icon {
+            width: 70px;
+            height: 70px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 30px;
+            color: var(--text-dark);
+            border: 1px solid #eee;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: var(--text-dark);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        p.tagline {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .payment-card {
+            background: #ffffff;
+            border: 1px solid #f0f0f0;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+            border-color: #e0e0e0;
+        }
+
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .details {
+            flex-grow: 1;
+        }
+
+        .acc-name {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .acc-holder {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .acc-num {
+            display: block;
+            font-size: 18px;
+            color: var(--text-dark);
+            font-family: monospace;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .copy-btn {
+            background: #f8f9fa;
+            color: #bdc3c7;
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .payment-card:hover .copy-btn {
+            color: var(--text-dark);
+            background: #eee;
+        }
+
+        /* Toast Styling */
+        #toast {
+            visibility: hidden;
+            min-width: 200px;
+            background-color: #2d3436;
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            padding: 12px;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            font-weight: 600;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: slideUp 0.4s forwards, fadeOut 0.4s 1.6s forwards;
+        }
+
+        @keyframes slideUp {
+            from { bottom: 0; opacity: 0; }
+            to { bottom: 30px; opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1eb956;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="shop-icon"><i class="fa-solid fa-store"></i></div>
+            <h1>Ai Photo Studio & Composing</h1>
+            <p class="tagline">Tap on number to copy details</p>
+        </div>
+
+        <!-- EasyPaisa -->
+        <div class="payment-card" onclick="copyNum('03005682345', 'EasyPaisa')">
+            <div class="logo-box">
+                <img src="https://i.pinimg.com/564x/80/31/c6/8031c6abd95fcee33da6ecb67264eaa2.jpg" alt="Easypaisa">
+            </div>
+            <div class="details">
+                <span class="acc-name">EasyPaisa Name</span>
+                <span class="acc-holder">Abdul Hameed</span>
+                <span class="acc-num">0300 5682345</span>
+            </div>
+            <div class="copy-btn"><i class="fa-solid fa-copy"></i></div>
+        </div>
+
+        <!-- JazzCash -->
+        <div class="payment-card" onclick="copyNum('03005682345', 'JazzCash')">
+            <div class="logo-box">
+                <img src="https://crystalpng.com/wp-content/uploads/2024/11/jazz-logo.png" alt="JazzCash">
+            </div>
+            <div class="details">
+                <span class="acc-name">JazzCash Name</span>
+                <span class="acc-holder">Abdul Hameed</span>
+                <span class="acc-num">0300 5682345</span>
+            </div>
+            <div class="copy-btn"><i class="fa-solid fa-copy"></i></div>
+        </div>
+
+        <a href="https://wa.me/923005682345" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+
+        <p style="font-size: 11px; color: #bdc3c7; margin-top: 25px;">Verified Payment Methods &copy;</p>
+    </div>
+
+    <div id="toast">Copied!</div>
+
+    <script>
+        function copyNum(number, type) {
+            navigator.clipboard.writeText(number);
+            var toast = document.getElementById("toast");
+            toast.innerText = type + " Number Copied!";
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2000);
+        }
+    </script>
+</body>
+</html>
